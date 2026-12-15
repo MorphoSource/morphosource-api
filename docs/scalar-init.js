@@ -38,6 +38,21 @@
         --scalar-radius-xl: 8px;
       }
 
+      /* Scalar gives h2 and h3 the same size; step them down by level. */
+      .scalar-app .markdown h1 { font-size: 28px; }
+      .scalar-app .markdown h2 { font-size: 22px; }
+      .scalar-app .markdown h3 { font-size: 18px; }
+      .scalar-app .markdown h4 { font-size: 16px; }
+
+      /* Keep words and scope names whole in narrow table columns. */
+      .scalar-app .markdown :is(th, td) {
+        word-break: normal;
+        overflow-wrap: break-word;
+      }
+      .scalar-app .markdown td code {
+        white-space: nowrap;
+      }
+
       .light-mode {
         --scalar-background-1: #ffffff;
         --scalar-background-2: #f4f6f9;
