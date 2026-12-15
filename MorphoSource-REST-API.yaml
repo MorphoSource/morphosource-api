@@ -3,7 +3,7 @@ x-stoplight:
   id: rm6bqdolcidct
 info:
   title: MorphoSource REST API
-  version: 0.7.0
+  version: 0.8.0
   summary: MorphoSource REST API to retrieve metadata for repository records
   contact:
     name: Julie Winchester
@@ -18,7 +18,7 @@ info:
 
     [MorphoSource](https://www.morphosource.org) is a publicly accessible 3D data repository  that enables museums, researchers, and scholars to upload, curate, and share 3D and 2D media representing physical objects of scholarly importance that can be found, viewed, and downloaded by other subject experts, educators, and the public. The MorphoSource REST API allows users to query and search repository records, including Media, Physical Objects, Organizations, and media collections like Projects and Teams. Users can also use the API to download MorphoSource media. Users who manage projects and teams can use the API to retrieve usage information for media in their media collections, including numbers of downloads, download requests, and other usage statistics. 
 
-    The API is described with intuitive human-readable [documentation](https://morphosource.stoplight.io/docs/morphosource-api/rm6bqdolcidct-morpho-source-rest-api) powered by Stoplight. This documentation includes example requests and responses which can be very helpful when getting started with the API. We also make available an [OpenAPI 3 Schema specification document](https://github.com/MorphoSource/morphosource-api) that expresses and describes the API in ways that machines can interpret.  
+    The API is described with intuitive human-readable [documentation](https://www.morphosource.org/api/docs). This documentation includes example requests and responses which can be very helpful when getting started with the API. We also make available an [OpenAPI 3 Schema specification document](https://github.com/MorphoSource/morphosource-api) that expresses and describes the API in ways that machines can interpret.  
 
     ## Endpoints
 
@@ -28,49 +28,167 @@ info:
 
     | Endpoint | Description |
     | --- | --- |
-    | [/api/media/{media-id}](https://morphosource.stoplight.io/docs/morphosource-api/b474e3d7c2ccc-get-individual-media-record) | Get individual media record |
-    | [/api/media/{media-id}/file-metadata](https://morphosource.stoplight.io/docs/morphosource-api/c7dcuud1iq44q-get-individual-media-file-metadata) | Get individual media file metadata |
-    | [/api/media/{media-id}/iiif/manifest](https://morphosource.stoplight.io/docs/morphosource-api/3clfct1x09z8k-get-individual-media-iiif-manifest) | Get individual media IIIF manifest |
-    | [/api/media](https://morphosource.stoplight.io/docs/morphosource-api/2d534286cca2e-search-media-records) | Search media records |
-    | [/api/download/{media-id}](https://morphosource.stoplight.io/docs/morphosource-api/stzmm22vruz2k-download-media-file) | Download media file |
+    | [/api/media/{media-id}](#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D) | Get individual media record |
+    | [/api/media/{media-id}/file-metadata](#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D/file-metadata) | Get individual media file metadata |
+    | [/api/media/{media-id}/iiif/manifest](#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D/iiif/manifest) | Get individual media IIIF manifest |
+    | [/api/media/{media-id}/iiif/manifest/{version}](#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D/iiif/manifest/%7Bversion%7D) | Get individual media IIIF manifest by version |
+    | [/api/media](#tag/media-endpoints/GET/api/media) | Search media records |
+    | [/api/download/{media-id}](#tag/media-endpoints/POST/api/download/%7Bmedia-id%7D) | Download media file |
 
     ### Physical Objects
 
     | Endpoint | Description |
     | --- | --- |
-    | [/api/physical-objects/{physical-object-id}](https://morphosource.stoplight.io/docs/morphosource-api/aea3fb04ec708-get-individual-physical-object-record) | Get individual physical object record |
-    | [/api/physical-objects](https://morphosource.stoplight.io/docs/morphosource-api/2da44118dab34-search-physical-object-records) | Search physical object records |
+    | [/api/physical-objects/{physical-object-id}](#tag/physical-object-endpoints/GET/api/physical-objects/%7Bphysical-object-id%7D) | Get individual physical object record |
+    | [/api/physical-objects/occurrence/{occurrence-id}](#tag/physical-object-endpoints/GET/api/physical-objects/occurrence/%7Boccurrence-id%7D) | Get physical object record by occurrence ID |
+    | [/api/physical-objects](#tag/physical-object-endpoints/GET/api/physical-objects) | Search physical object records |
+    | [/api/physical-objects/{physical-object-id}/media](#tag/physical-object-endpoints/GET/api/physical-objects/%7Bphysical-object-id%7D/media) | Get media of physical object |
 
     ### Organizations
 
     | Endpoint | Description |
     | --- | --- |
-    | [/api/organizations/{organization-id}](https://morphosource.stoplight.io/docs/morphosource-api/a544f2a31073a-get-individual-organization-record) | Get individual organization record |
-    | [/api/organizations](https://morphosource.stoplight.io/docs/morphosource-api/fa3dc1d3c66be-search-organization-records) | Search organization records |
+    | [/api/organizations/{organization-id}](#tag/organization-endpoints/GET/api/organizations/%7Borganization-id%7D) | Get individual organization record |
+    | [/api/organizations](#tag/organization-endpoints/GET/api/organizations) | Search organization records |
 
     ### Projects or Teams
 
     | Endpoint | Description |
     | --- | --- |
-    | [/api/projects/{project-or-team-id}](https://morphosource.stoplight.io/docs/morphosource-api/a14e662377b48-get-individual-project-or-team-record) | Get individual project or team records |
-    | [/api/projects](https://morphosource.stoplight.io/docs/morphosource-api/01a98fbf58a8b-search-project-or-team-records) | Search project or team records |
-    | [/api/projects/{project-or-team-id}/media](https://morphosource.stoplight.io/docs/morphosource-api/12c02c9cbcce0-get-media-in-project-or-team) | Get media in project or team |
-    | [/api/projects/{project-or-team-id}/biological-specimens](https://morphosource.stoplight.io/docs/morphosource-api/3bb4484b02180-get-biological-specimens-in-project-or-team) | Get biological specimens in project or team |
-    | [/api/projects/{project-or-team-id}/cultural-heritage-objects](https://morphosource.stoplight.io/docs/morphosource-api/4c194247a13ee-get-cultural-heritage-objects-in-project-or-team) | Get cultural heritage objects in project or team |
-    | [/api/projects/{project-or-team-id}/media-download-counts](https://morphosource.stoplight.io/docs/morphosource-api/01d554d45ad00-get-metadata-and-download-counts-of-media-in-project-or-team) | Get metadata and download counts of media in project or team |
-    | [/api/projects/{project-or-team-id}/media-downloads](https://morphosource.stoplight.io/docs/morphosource-api/ecc384615696f-get-downloads-of-media-in-project-or-team) | Get downloads of media in project or team |
-    | [/api/projects/{project-or-team-id}/media-requests](https://morphosource.stoplight.io/docs/morphosource-api/0e6860f269b72-get-requests-to-download-restricted-media-in-project-or-team) | Get requests to download restricted media in project or team |
-    | [/api/projects/{team-id}/view-only-media-projects](https://morphosource.stoplight.io/docs/morphosource-api/67b9b4443769a-get-projects-containing-media-in-a-team-but-not-owned-by-team) | Get projects containing media in a team but not owned by team |
+    | [/api/projects/{project-or-team-id}](#tag/project-or-team-endpoints/GET/api/projects/%7Bproject-or-team-id%7D) | Get individual project or team records |
+    | [/api/projects](#tag/project-or-team-endpoints/GET/api/projects) | Search project or team records |
+    | [/api/projects/{project-or-team-id}/media](#tag/project-or-team-endpoints/GET/api/projects/%7Bproject-or-team-id%7D/media) | Get media in project or team |
+    | [/api/projects/{project-or-team-id}/biological-specimens](#tag/project-or-team-endpoints/GET/api/projects/%7Bproject-or-team-id%7D/biological-specimens) | Get biological specimens in project or team |
+    | [/api/projects/{project-or-team-id}/cultural-heritage-objects](#tag/project-or-team-endpoints/GET/api/projects/%7Bproject-or-team-id%7D/cultural-heritage-objects) | Get cultural heritage objects in project or team |
+    | [/api/projects/{project-or-team-id}/media-download-counts](#tag/project-or-team-endpoints/GET/api/projects/%7Bproject-or-team-id%7D/media-download-counts) | Get metadata and download counts of media in project or team |
+    | [/api/projects/{project-or-team-id}/media-downloads](#tag/project-or-team-endpoints/GET/api/projects/%7Bproject-or-team-id%7D/media-downloads) | Get downloads of media in project or team |
+    | [/api/projects/{project-or-team-id}/media-requests](#tag/project-or-team-endpoints/GET/api/projects/%7Bproject-or-team-id%7D/media-requests) | Get requests to download restricted media in project or team |
+    | [/api/projects/{team-id}/view-only-media-projects](#tag/project-or-team-endpoints/GET/api/projects/%7Bteam-id%7D/view-only-media-projects) | Get projects containing media in a team but not owned by team |
 
     ### Media Cart
 
     | Endpoint | Description |
     | --- | --- |
-    | [/api/media-cart](https://morphosource.stoplight.io/docs/morphosource-api/m3dc4rtq9x2vk-get-media-cart-contents) | Get media cart contents |
+    | [/api/media-cart](#tag/media-cart-endpoints/GET/api/media-cart) | Get media cart contents |
 
     ## Other Resources
 
     To better understand the metadata fields and terms used in the API, consult the [MorphoSource Terms Vocabulary](https://www.morphosource.org/terms/ms) and [MorphoSource Controlled Vocabularies](https://www.morphosource.org/terms/mscv) terms ontologies. These ontologies define and characterize the data model and metadata fields used by MorphoSource to record important attributes of media and physical object records, as well as the imaging and processing workflows that produce media.  
+
+    ## Authentication
+
+    Anyone can search and view published MorphoSource records through the API without authentication. Querying private records, downloading media, viewing a Media Cart, and retrieving project and team reports require an authentication credential, sent in the `Authorization` header of each request.
+
+    For nearly all users, this credential is a personal **API key**. API keys work well in scripts, notebooks, and command-line tools, and they give the same access in the API that the user has on the MorphoSource website.
+
+    MorphoSource also supports **OAuth access tokens**, a technically advanced alternative for developers building persistent applications or services that act on behalf of other MorphoSource users. OAuth is not needed for scripts or analyses run with one's own account.
+
+    ### API keys
+
+    Every MorphoSource user account has one API key. The key is shown by signing in to MorphoSource, opening the user profile in the dashboard, and choosing **View API Key** under **Advanced User Functions**.
+
+    The key is sent in the `Authorization` header of each request, with or without a `Bearer` prefix. For example, with curl, where `$API_KEY` stands for the key:
+
+    ```
+    curl "https://www.morphosource.org/api/media-cart" \
+      --header "Authorization: $API_KEY"
+    ```
+
+    An API key should be kept private, like a password, because anyone who has it can use the API with the owner's account. A key that may have been exposed can be replaced by choosing **Generate New API Key** on the same page, which permanently disables the old key. API keys should not be given to applications run by other people; such applications should use OAuth instead.
+
+    ### Authentication errors
+
+    | Situation | Response |
+    | --- | --- |
+    | The endpoint requires a credential, and none was sent or the API key is not valid | `401` |
+    | The user does not have permission, such as a report for a project or team they do not manage | `403` |
+    | The record is private, and the request has no credential or the user cannot view the record | `404` |
+
+    On endpoints where a credential is optional, an API key that is not valid is ignored rather than rejected, and the response contains only published records. If expected private records are missing from a response, the API key may be mistyped or may have been replaced.
+
+    ### OAuth access tokens
+
+    OAuth is an advanced option for developers of applications that other MorphoSource users sign in to, such as web services, desktop or mobile apps, and other persistent tools that work with MorphoSource on a user's behalf. Most users do not need OAuth: an [API key](#description/api-keys) is simpler and sufficient for working with one's own account.
+
+    With OAuth, users sign in on MorphoSource and decide whether to allow an application to use the API for them. The application never receives the user's password or API key, and an access token can never do more than the user could do with their own API key. Access can be limited further with [scopes](#description/oauth-scopes).
+
+    An application must be registered with MorphoSource before it can use OAuth. See [Registering an OAuth application](https://www.morphosource.org/docs/api/oauth-applications). Registration provides a client ID, and a client secret for applications that can keep one private.
+
+    MorphoSource supports the OAuth 2.0 authorization code flow, with PKCE (Proof Key for Code Exchange, using the `S256` method). Whether PKCE is required depends on the type of application:
+
+    | Type of application | Client secret | PKCE |
+    | --- | --- | --- |
+    | Runs on a server controlled by the developer, such as a web application with a backend (a "confidential client") | Required | Recommended |
+    | Runs on the user's device, such as a browser-only, mobile, desktop, or command-line application (a "public client") | Not used, because users could extract it | Required |
+
+    **1. Send the user to MorphoSource.** The application opens this URL in the user's browser. `code_challenge` is the unpadded Base64url-encoded SHA-256 hash of a random `code_verifier` that the application creates for each sign-in. `state` is another random value.
+
+    ```
+    https://www.morphosource.org/oauth/authorize
+      ?response_type=code
+      &client_id=YOUR_CLIENT_ID
+      &redirect_uri=https://app.example.org/callback
+      &scope=api:read%20api:download
+      &state=RANDOM_STATE
+      &code_challenge=YOUR_CODE_CHALLENGE
+      &code_challenge_method=S256
+    ```
+
+    **2. Exchange the code for tokens.** After the user approves, MorphoSource redirects to the application's `redirect_uri` with `code` and `state` parameters. The application checks that `state` matches the value it sent, then exchanges the code within 5 minutes. Applications without a client secret leave out `client_secret`.
+
+    ```
+    curl "https://www.morphosource.org/oauth/token" \
+      --data-urlencode "grant_type=authorization_code" \
+      --data-urlencode "code=$CODE" \
+      --data-urlencode "redirect_uri=https://app.example.org/callback" \
+      --data-urlencode "client_id=$CLIENT_ID" \
+      --data-urlencode "client_secret=$CLIENT_SECRET" \
+      --data-urlencode "code_verifier=$CODE_VERIFIER"
+    ```
+
+    The response includes an `access_token`, which starts with `msoat_`, and a `refresh_token`.
+
+    **3. Call the API.** The access token is sent in the `Authorization` header with a `Bearer` prefix:
+
+    ```
+    curl "https://www.morphosource.org/api/media-cart" \
+      --header "Authorization: Bearer $ACCESS_TOKEN"
+    ```
+
+    **4. Refresh the token.** Access tokens expire after 2 hours. The refresh token obtains a new access token without asking the user to sign in again. Each refresh response includes a new refresh token, which replaces the old one.
+
+    ```
+    curl "https://www.morphosource.org/oauth/token" \
+      --data-urlencode "grant_type=refresh_token" \
+      --data-urlencode "refresh_token=$REFRESH_TOKEN" \
+      --data-urlencode "client_id=$CLIENT_ID" \
+      --data-urlencode "client_secret=$CLIENT_SECRET"
+    ```
+
+    Users can withdraw an application's access at any time by choosing **Authorized Applications** under **Advanced User Functions** in their profile. Applications can also revoke their own tokens at `https://www.morphosource.org/oauth/revoke`. OAuth and OpenID Connect libraries can read the server's settings from [its discovery document](https://www.morphosource.org/.well-known/openid-configuration).
+
+    #### OAuth scopes
+
+    Scopes limit what an access token can do. Applications should request only the scopes they need. Each endpoint requires one scope, which is also listed in the endpoint's security requirements.
+
+    | Scope | Endpoints |
+    | --- | --- |
+    | `api:read` | Searching and viewing Media, Physical Objects, Organizations, and Projects or Teams, including private records the user can access; Media file metadata; IIIF manifests; and the user's Media Cart |
+    | `api:download` | Downloading media, including the download URLs that the download endpoint returns |
+    | `api:reports` | The media, biological specimens, cultural heritage objects, media download counts, media downloads, media requests, and view-only media projects of projects and teams the user manages |
+
+    The `openid`, `email`, and `profile` scopes allow users to sign in to an application with their MorphoSource account, but do not give access to this API. Applications that need both request them together, for example `openid email api:read`.
+
+    #### OAuth errors
+
+    In addition to the [authentication errors](#description/authentication-errors) above, OAuth access tokens can produce these responses:
+
+    | Situation | Response |
+    | --- | --- |
+    | The access token is invalid, expired, or revoked | `401` with `"error": "invalid_token"` |
+    | The access token does not have the scope the endpoint requires | `403` with `"error": "insufficient_scope"` |
+
+    Unlike API keys, access tokens are checked even on endpoints where a credential is optional, so an expired token returns a `401` there rather than published records.
 
     ## Attribution
 
@@ -122,6 +240,8 @@ paths:
           $ref: '#/components/responses/400-Bad-Request'
         '401':
           $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       x-stoplight:
@@ -130,27 +250,30 @@ paths:
         $ref: '#/components/requestBodies/Download-Request'
       security:
         - API-Key: []
+        - OAuth2:
+            - 'api:download'
       description: |-
         Retrieves a file download URL for a single media if the user is authorized to download requested media. This endpoint can be used to achieve media file downloads using the API. Please note: this endpoint is significantly different from other routes provided by the API, so please read the description carefully. Also see the provided **Request Sample** for an example successful request.
 
         To use this endpoint, users must identify themselves and provide information relating to how downloaded media will be used. The following information must be supplied:
         - The media ID the user wants to download, provided as a URL path parameter.
-        - The API key linked to the downloading user's MorphoSource account, provided as an authorization header.
+        - The downloading user's authentication credential (most commonly their API key), provided in the `Authorization` header. See [Authentication](#description/authentication).
         - A download use statement providing a free-text description of use intent at least 50 characters in length.
         - A response to a use category survey, in which the user indicates one or more specific use categories that describe the download use intent. Only certain approved use categories are allowed, see **Body** section below for allowed values. Alternately, if the use category survey allowed values do not suitably describe a user's download intent, the user can instead provide a free-text `use_category_other` that permits custom use categories to be described. One of either `use_category` or `use_category_other` must be supplied, however.  
         - User should indicate with a boolean value (`true`) that they agree to all relevant terms for download use and reuse as specified by MorphoSource and the data contributor who uploaded the media. See the particular media page on MorphoSource or query media metadata via API in order to learn more about what use restriction terms, licenses, and agreements may apply.
 
         If the request is successful, the response will include a direct download URL that can be used to download the media file. **Response Example** to the right demonstrates a response from a successful request. 
 
-        Requests made to the direct download URL must still include the user's API key. The direct download URL identifies the requesting user specifically and is only to be used by the requesting user. See below for an example CURL usage to download a file from a direct download URL to a file name suggested by the API: 
+        Requests made to the direct download URL must still include the same user's credential. The direct download URL identifies the requesting user specifically and is only to be used by the requesting user. See below for an example CURL usage to download a file from a direct download URL to a file name suggested by the API: 
 
         ```
         curl \
           --url "$DOWNLOAD_URL" \
-          --header 'Authorization: $API_KEY' \
+          --header "Authorization: $API_KEY" \
           --remote-name \
           --remote-header-name 
         ```
+
       tags:
         - Media endpoints
     parameters:
@@ -177,17 +300,23 @@ paths:
                       media:
                         $ref: '#/components/schemas/Media'
               examples: {}
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-media-id
       description: |-
         Returns metadata for a single Media record. 
 
-        API key is optional. Querying published media does not require an API key. An API key can be used to query private Media the user has specific access to view. If this route is used to query a Media that does not exist, a Media that is private and the request does not supply an API key, or a Media that is private and an API key is supplied but the user does not have access to view the Media, then a 404 Not Found response will be returned.
+        An authentication credential (most commonly a user's API key) is optional. Published Media are available to anyone, and a credential allows querying private Media that the user has access to view. See [Authentication](#description/authentication). If the Media does not exist, or is private and the user does not have access to view it, then a 404 Not Found response will be returned.
       parameters: []
       security:
         - {}
         - API-Key: []
+        - OAuth2:
+            - 'api:read'
       tags:
         - Media endpoints
     parameters:
@@ -232,6 +361,10 @@ paths:
                         $ref: '#/components/schemas/Media-File-Metadata'
                         x-stoplight:
                           id: 5rweg3gxhkvxn
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-media-media-id-file-metadata
@@ -242,10 +375,12 @@ paths:
 
         If the Media does not have an uploaded file, then an empty response will be returned: `{ "response": {} }`.
 
-        API key is optional. Querying published media does not require an API key. An API key can be used to query private Media the user has specific access to view. If this route is used to query a Media that does not exist, a Media that is private and the request does not supply an API key, or a Media that is private and an API key is supplied but the user does not have access to view the Media, then a 404 Not Found response will be returned.
+        An authentication credential (most commonly a user's API key) is optional. Published Media are available to anyone, and a credential allows querying private Media that the user has access to view. See [Authentication](#description/authentication). If the Media does not exist, or is private and the user does not have access to view it, then a 404 Not Found response will be returned.
       security:
         - {}
         - API-Key: []
+        - OAuth2:
+            - 'api:read'
       parameters: []
   '/api/media/{media-id}/iiif/manifest':
     parameters:
@@ -279,6 +414,8 @@ paths:
                           id: 02k22ahm2orbi
         '401':
           $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-media-media-id-iiif-manifest
@@ -287,12 +424,74 @@ paths:
       tags:
         - Media endpoints
       security:
-        - {}
         - API-Key: []
+        - OAuth2:
+            - 'api:read'
       description: |
-        Returns URL for the IIIF Presentation API manifest document for Media. Manifest is a JSON document that uses the IIIF Presentation API to provide a contextualized 3D, 2D, or AV preview of the file associated with the Media in a format suitable for use in other IIIF-compatible viewers and tools. 
+        Returns URL for the IIIF Presentation API manifest document for Media, using version 4 of the IIIF Presentation API. Manifest is a JSON document that uses the IIIF Presentation API to provide a contextualized 3D, 2D, or AV preview of the file associated with the Media in a format suitable for use in other IIIF-compatible viewers and tools. 
 
-        To use this endpoint, you must provide an API key associated with an active MorphoSource user account. A 401 Unauthorized response will be returned if no API key is present or if the API key is not associated with a valid user.
+        To request a manifest in a specific version of the IIIF Presentation API, see [Get individual media IIIF manifest by version](#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D/iiif/manifest/%7Bversion%7D).
+
+        This endpoint requires an authentication credential (most commonly a user's API key), even for published Media. See [Authentication](#description/authentication).
+
+        Manifests of published Media are available to anyone at the returned URL. Retrieving the manifest of a private Media from the returned URL requires sending the same credential in the `Authorization` header of that request.
+
+        Please note that IIIF Presentation manifests for private MorphoSource media will not be accessible if referenced or embedded in other viewers, only manifests of published media should be used for that use case.
+  '/api/media/{media-id}/iiif/manifest/{version}':
+    parameters:
+      - schema:
+          type: string
+          minLength: 9
+          maxLength: 9
+          example: '000200043'
+        name: media-id
+        in: path
+        required: true
+        description: Unique media record ID. Should be a string of 9 numeric characters.
+      - schema:
+          type: string
+          enum:
+            - v3
+            - v4
+          example: v4
+        name: version
+        in: path
+        required: true
+        description: Version of the IIIF Presentation API used by the manifest.
+    get:
+      summary: Get individual media IIIF manifest by version
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: object
+                    properties:
+                      media:
+                        $ref: '#/components/schemas/Media-IIIF-Manifest'
+        '401':
+          $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
+        '404':
+          $ref: '#/components/responses/404-Not-Found'
+      operationId: get-api-media-media-id-iiif-manifest-version
+      tags:
+        - Media endpoints
+      security:
+        - API-Key: []
+        - OAuth2:
+            - 'api:read'
+      description: |
+        Returns URL for the IIIF Presentation API manifest document for Media, using the requested version of the IIIF Presentation API. Version 3 may be needed for IIIF viewers and tools that do not yet support version 4. Manifest is a JSON document that uses the IIIF Presentation API to provide a contextualized 3D, 2D, or AV preview of the file associated with the Media in a format suitable for use in other IIIF-compatible viewers and tools. 
+
+        This endpoint requires an authentication credential (most commonly a user's API key), even for published Media. See [Authentication](#description/authentication).
+
+        Manifests of published Media are available to anyone at the returned URL. Retrieving the manifest of a private Media from the returned URL requires sending the same credential in the `Authorization` header of that request.
 
         Please note that IIIF Presentation manifests for private MorphoSource media will not be accessible if referenced or embedded in other viewers, only manifests of published media should be used for that use case.
   /api/media:
@@ -321,11 +520,17 @@ paths:
                       pages:
                         $ref: '#/components/schemas/Catalog-Pages-Information'
               examples: {}
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
       operationId: get-api-media
       description: |-
         Searches for multiple Media records and returns metadata. A free text search query parameter is used to search across many different Media record fields. Results will be returned in paged format, with default results being returned for the first page of up to 1,000 results. Results can be filtered through the use of filter facets, which should always be supplied as query parameters in the form "f.<field_name>". See below for the list of applicable filter facet fields. This route provides equivalent functionality to the MorphoSource Media Search page (https://www.morphosource.org/catalog/media), the use of query parameters is very similar between that page and this endpoint. Experimenting with the features of the Media Search page may be instructive for use of this endpoint.
 
-        API key is optional. Searching published media does not require an API key. An API key can be used to search private media the user has specific access to view.
+        Media can also be found by the occurrence ID of the Biological Specimen they represent, using the `object_occurrence_id` parameter. This can be combined with a search query and filter facets. If no Media match, then an empty list will be returned.
+
+        An authentication credential (most commonly a user's API key) is optional. Published Media are available to anyone, and a credential allows search results to include private Media that the user has access to view. See [Authentication](#description/authentication).
       parameters:
         - schema:
             type: string
@@ -348,6 +553,12 @@ paths:
           in: query
           name: per_page
           description: Number of results to display. Maximum value of 1000 results per page.
+        - schema:
+            type: string
+            example: 3dad5112-abe1-4d4e-b5e3-d309f3a82cfe
+          in: query
+          name: object_occurrence_id
+          description: 'Occurrence ID of a Biological Specimen. Only Media representing a Biological Specimen with this occurrence ID will be returned. The value must match the full occurrence ID exactly, including upper and lower case.'
         - schema:
             type: string
             example: CT Image Series
@@ -378,6 +589,12 @@ paths:
           in: query
           name: f.imaging_facility
           description: Imaging Facility
+        - schema:
+            type: string
+            example: 000000D10
+          in: query
+          name: f.device
+          description: Imaging Device. Should be the unique ID of an imaging device record.
         - schema:
             type: string
             example: Open Download
@@ -451,6 +668,8 @@ paths:
       security:
         - {}
         - API-Key: []
+        - OAuth2:
+            - 'api:read'
       tags:
         - Media endpoints
     parameters: []
@@ -472,17 +691,23 @@ paths:
                       biological_specimen || cultural_heritage_object:
                         $ref: '#/components/schemas/Physical-Object'
               examples: {}
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-physical-object-id
       description: |-
         Returns metadata for a single Physical Object (Biological Specimen or Cultural Heritage Object) record.
 
-        It is possible to include an API key, but by default all Physical Object records are public. Therefore, this is generally unnecessary.
+        An authentication credential (most commonly a user's API key) is optional and generally unnecessary, because all Physical Object records are public by default. See [Authentication](#description/authentication).
       parameters: []
       security:
         - {}
         - API-Key: []
+        - OAuth2:
+            - 'api:read'
       tags:
         - Physical object endpoints
     parameters:
@@ -493,6 +718,58 @@ paths:
         in: path
         required: true
         description: Unique physical object record ID. Should be a string of 9 numeric characters.
+  '/api/physical-objects/occurrence/{occurrence-id}':
+    get:
+      summary: Get physical object record by occurrence ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: object
+                    description: Contains physical object metadata object
+                    properties:
+                      biological_specimen:
+                        $ref: '#/components/schemas/Physical-Object'
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
+        '404':
+          $ref: '#/components/responses/404-Not-Found'
+      operationId: get-api-physical-object-by-occurrence-id
+      description: |-
+        Returns metadata for a single Biological Specimen record, found by its occurrence ID rather than its MorphoSource ID. An [occurrence ID](http://rs.tdwg.org/dwc/terms/occurrenceID) is an identifier assigned to a specimen by the organization that holds it, and is also used by aggregators such as GBIF and iDigBio. Cultural Heritage Object records do not have occurrence IDs.
+
+        The value must match the full occurrence ID exactly, including upper and lower case. If more than one record has the same occurrence ID, only one of them will be returned. If no record matches, then a 404 Not Found response will be returned.
+
+        Occurrence IDs that contain special characters, such as the slashes in a URL, must be [percent-encoded](https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding). For example, the occurrence ID `http://n2t.net/ark:/65665/35f29944c-56b7-4666-b579-7c508031b725` is requested as follows:
+
+        ```
+        curl "https://www.morphosource.org/api/physical-objects/occurrence/http%3A%2F%2Fn2t.net%2Fark%3A%2F65665%2F35f29944c-56b7-4666-b579-7c508031b725"
+        ```
+
+        An authentication credential (most commonly a user's API key) is optional and generally unnecessary, because all Physical Object records are public by default. See [Authentication](#description/authentication).
+      parameters: []
+      security:
+        - {}
+        - API-Key: []
+        - OAuth2:
+            - 'api:read'
+      tags:
+        - Physical object endpoints
+    parameters:
+      - schema:
+          type: string
+          example: 3dad5112-abe1-4d4e-b5e3-d309f3a82cfe
+        name: occurrence-id
+        in: path
+        required: true
+        description: Occurrence ID of the Biological Specimen. Must be percent-encoded if it contains special characters.
   /api/physical-objects:
     get:
       summary: Search physical object records
@@ -519,11 +796,15 @@ paths:
                       pages:
                         $ref: '#/components/schemas/Catalog-Pages-Information'
               examples: {}
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
       operationId: get-api-physical-objects
       description: |-
         Searches for multiple Physical Object (Biological Specimen or Cultural Heritage Object) records and returns metadata. A free text search query parameter is used to search across many different Physical Object record fields. Results will be returned in paged format, with default results being returned for the first page of up to 1,000 results. Results can be filtered through the use of filter facets, which should always be supplied as query parameters in the form "f.<field_name>". See below for the list of applicable filter facet fields. This route provides equivalent functionality to the MorphoSource Object Search page (https://www.morphosource.org/catalog/objects), the use of query parameters is very similar between that page and this endpoint. Experimenting with the features of the Object Search page may be instructive for use of this endpoint.
 
-        It is possible to include an API key, but by default all Physical Object records are public. Therefore, this is generally unnecessary.
+        An authentication credential (most commonly a user's API key) is optional and generally unnecessary, because all Physical Object records are public by default. See [Authentication](#description/authentication).
       parameters:
         - schema:
             type: string
@@ -607,11 +888,194 @@ paths:
       security:
         - {}
         - API-Key: []
+        - OAuth2:
+            - 'api:read'
       tags:
         - Physical object endpoints
       requestBody:
         content: {}
     parameters: []
+  '/api/physical-objects/{physical-object-id}/media':
+    get:
+      summary: Get media of physical object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: object
+                    description: Contains media metadata object
+                    properties:
+                      media:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Media'
+                      facets:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Catalog-Facet'
+                      pages:
+                        $ref: '#/components/schemas/Catalog-Pages-Information'
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
+      operationId: get-api-physical-object-media
+      description: |-
+        Returns metadata for all Media representing a single Physical Object (Biological Specimen or Cultural Heritage Object), in paged format. Results can be narrowed with a search query and with the same filter facets used to [search media records](#tag/media-endpoints/GET/api/media).
+
+        If the Physical Object has no Media, or does not exist, then an empty list will be returned rather than a 404 Not Found response.
+
+        To find Media using a specimen's occurrence ID instead of its MorphoSource ID, use the `object_occurrence_id` parameter when [searching media records](#tag/media-endpoints/GET/api/media).
+
+        An authentication credential (most commonly a user's API key) is optional. Published Media are available to anyone, and a credential allows results to include private Media that the user has access to view. See [Authentication](#description/authentication).
+      parameters:
+        - schema:
+            type: string
+          in: query
+          name: q
+          description: 'Search query. This is optional, and without a query all Media of the Physical Object matching filter facet options will be shown.'
+        - schema:
+            type: integer
+            default: 1
+            format: int32
+          in: query
+          name: page
+          description: Current results page. Displays number of results equal to per_page parameter at current page increment.
+        - schema:
+            type: integer
+            default: 10
+            maximum: 1000
+            minimum: 1
+            format: int32
+          in: query
+          name: per_page
+          description: Number of results to display. Maximum value of 1000 results per page.
+        - schema:
+            type: string
+            example: CT Image Series
+          in: query
+          name: f.media_type
+          description: Media Type
+        - schema:
+            type: string
+            example: MicroNanoXRayComputedTomography
+          in: query
+          name: f.modality
+          description: Modality
+        - schema:
+            type: string
+            example: Biological Specimen
+          in: query
+          name: f.object_type
+          description: Object Type
+        - schema:
+            type: string
+            example: Museum of Biological Specimens Collection of Vertebrates
+          in: query
+          name: f.organization
+          description: Organization
+        - schema:
+            type: string
+            example: University of Education Facility for Scanning Things
+          in: query
+          name: f.imaging_facility
+          description: Imaging Facility
+        - schema:
+            type: string
+            example: 000000D10
+          in: query
+          name: f.device
+          description: Imaging Device. Should be the unique ID of an imaging device record.
+        - schema:
+            type: string
+            example: Open Download
+          in: query
+          name: f.publication_status
+          description: Publication Status
+        - schema:
+            type: string
+            example: 'http://rightsstatements.org/vocab/InC/1.0/'
+          in: query
+          name: f.rights_statement
+          description: Rights Statement
+        - schema:
+            type: string
+            example: 'https://creativecommons.org/licenses/by-nc/4.0/'
+          in: query
+          name: f.license
+          description: CC License
+        - schema:
+            type: string
+            example: Puma concolor
+          in: query
+          name: f.taxonomy_name
+          description: Taxonomy (Name)
+        - schema:
+            type: string
+            example: Felidae
+          in: query
+          name: f.taxonomy_gbif
+          description: Taxonomy (GBIF)
+        - schema:
+            type: string
+          in: query
+          name: f.tag
+          description: Tag
+        - schema:
+            type: string
+          in: query
+          name: f.team
+          description: Team Containing Media
+        - schema:
+            type: string
+          in: query
+          name: f.project
+          description: Project Containing Media
+        - schema:
+            type: string
+          in: query
+          name: f.media_list
+          description: Media List Containing Media
+        - schema:
+            type: string
+          in: query
+          name: f.seq_section_list
+          description: Sequential Section List Containing Media
+        - schema:
+            type: string
+          in: query
+          name: f.owner
+          description: Data Manager
+        - schema:
+            type: string
+          in: query
+          name: f.depositor
+          description: Data Uploader
+        - schema:
+            type: string
+          in: query
+          name: f.sponsor
+          description: Data Sponsor
+      security:
+        - {}
+        - API-Key: []
+        - OAuth2:
+            - 'api:read'
+      tags:
+        - Physical object endpoints
+    parameters:
+      - schema:
+          type: string
+          example: '000729254'
+        name: physical-object-id
+        in: path
+        required: true
+        description: Unique physical object record ID. Should be a string of 9 characters.
   '/api/organizations/{organization-id}':
     get:
       summary: Get individual organization record
@@ -630,17 +1094,23 @@ paths:
                       organization:
                         $ref: '#/components/schemas/Organization'
               examples: {}
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-organization-id
       description: |-
         Returns metadata for a single Organization (a museum, institutional, or departmental collection of physical objects) record.
 
-        It is possible to include an API key, but by default all Organization records are public. Therefore, this is generally unnecessary.
+        An authentication credential (most commonly a user's API key) is optional and generally unnecessary, because all Organization records are public by default. See [Authentication](#description/authentication).
       parameters: []
       security:
         - {}
         - API-Key: []
+        - OAuth2:
+            - 'api:read'
       tags:
         - Organization endpoints
     parameters:
@@ -676,11 +1146,15 @@ paths:
                       pages:
                         $ref: '#/components/schemas/Catalog-Pages-Information'
               examples: {}
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
       operationId: get-api-organizations
       description: |-
         Searches for multiple Organization (a museum, institutional, or departmental collection of physical objects) records and returns metadata. 
 
-        It is possible to include an API key, but by default all organization records are public. Therefore, this is generally unnecessary.
+        An authentication credential (most commonly a user's API key) is optional and generally unnecessary, because all Organization records are public by default. See [Authentication](#description/authentication).
       parameters:
         - schema:
             type: string
@@ -740,6 +1214,8 @@ paths:
       security:
         - {}
         - API-Key: []
+        - OAuth2:
+            - 'api:read'
       tags:
         - Organization endpoints
     parameters: []
@@ -761,17 +1237,23 @@ paths:
                       collection:
                         $ref: '#/components/schemas/Project-or-Team'
               examples: {}
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-project-id
       description: |-
         Returns metadata for a single Project or Team record.
 
-        API key is optional. Querying published Projects or Teams does not require an API key. An API key can be used to query private Projects or Teams the user has specific access to view. If this route is used to query a Project or Team that does not exist, a Project or Team that is private and the request does not supply an API key, or a Project or Team that is private and an API key is supplied but the user does not have access to view the Media, then a 404 Not Found response will be returned.
+        An authentication credential (most commonly a user's API key) is optional. Published Projects or Teams are available to anyone, and a credential allows querying private Projects or Teams that the user has access to view. See [Authentication](#description/authentication). If the Project or Team does not exist, or is private and the user does not have access to view it, then a 404 Not Found response will be returned.
       parameters: []
       security:
         - {}
         - API-Key: []
+        - OAuth2:
+            - 'api:read'
       tags:
         - Project or team endpoints
     parameters:
@@ -807,11 +1289,15 @@ paths:
                       pages:
                         $ref: '#/components/schemas/Catalog-Pages-Information'
               examples: {}
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
       operationId: get-api-projects
       description: |-
         Searches for multiple Project or Team records and returns metadata. 
 
-        API key is optional. Searching published Projects or Teams does not require an API key. An API key can be used to search private Projects or Teams the user has specific access to view.
+        An authentication credential (most commonly a user's API key) is optional. Published Projects or Teams are available to anyone, and a credential allows search results to include private Projects or Teams that the user has access to view. See [Authentication](#description/authentication).
       parameters:
         - schema:
             type: string
@@ -845,6 +1331,8 @@ paths:
       security:
         - {}
         - API-Key: []
+        - OAuth2:
+            - 'api:read'
       tags:
         - Project or team endpoints
     parameters: []
@@ -869,19 +1357,22 @@ paths:
               examples: {}
         '401':
           $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Forbidden'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-project-media
       description: |-
         Returns metadata for media records in a project or team.
 
-        To use this endpoint, you must be a manager for the project or team and provide your API key.
+        This endpoint requires an authentication credential (most commonly a user's API key) belonging to a manager of the project or team. See [Authentication](#description/authentication).
       parameters: []
       security:
         - API-Key: []
+        - OAuth2:
+            - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -911,19 +1402,22 @@ paths:
               examples: {}
         '401':
           $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Forbidden'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-project-biological-specimens
       description: |-
         Returns metadata for biological specimen records in a project or team.
 
-        To use this endpoint, you must be a manager for the project or team and provide your API key.
+        This endpoint requires an authentication credential (most commonly a user's API key) belonging to a manager of the project or team. See [Authentication](#description/authentication).
       parameters: []
       security:
         - API-Key: []
+        - OAuth2:
+            - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -959,19 +1453,22 @@ paths:
               examples: {}
         '401':
           $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Forbidden'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-project-cultural-heritage-objects
       description: |-
         Returns metadata for cultural heritage object records in a project or team.
 
-        To use this endpoint, you must be a manager for the project or team and provide your API key.
+        This endpoint requires an authentication credential (most commonly a user's API key) belonging to a manager of the project or team. See [Authentication](#description/authentication).
       parameters: []
       security:
         - API-Key: []
+        - OAuth2:
+            - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -1025,19 +1522,22 @@ paths:
               examples: {}
         '401':
           $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Forbidden'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-project-media-download-counts
       description: |-
         Returns numbers of downloads, download use intent and user demographics, and record metadata for media records in a project or team. This route returns media record metadata and summed counts of downloads, unique download users, and download use intent and download user demographics for each media record as a separate object. This can be compared with the `media-downloads` route, which returns each individual media download as its own separate object
 
-        To use this endpoint, you must be a manager for the project or team and provide your API key.
+        This endpoint requires an authentication credential (most commonly a user's API key) belonging to a manager of the project or team. See [Authentication](#description/authentication).
       parameters: []
       security:
         - API-Key: []
+        - OAuth2:
+            - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -1067,19 +1567,22 @@ paths:
               examples: {}
         '401':
           $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Forbidden'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-project-media-downloads
       description: |-
         Returns complete information for downloads of media in a project or team. This route returns each individual media download as its own separate object. This can be compared with the `media-download-counts` route, which returns media record metadata and summed counts of downloads, unique download users, and download use intent and download user demographics for each media record as a separate object.
 
-        To use this endpoint, you must be a manager for the project or team and provide your API key.
+        This endpoint requires an authentication credential (most commonly a user's API key) belonging to a manager of the project or team. See [Authentication](#description/authentication).
       parameters: []
       security:
         - API-Key: []
+        - OAuth2:
+            - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -1109,19 +1612,22 @@ paths:
               examples: {}
         '401':
           $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Forbidden'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-project-media-requests
       description: |-
         Returns complete information for all requests to download restricted media in project or team.
 
-        To use this endpoint, you must be a manager for the project or team and provide your API key.
+        This endpoint requires an authentication credential (most commonly a user's API key) belonging to a manager of the project or team. See [Authentication](#description/authentication).
       parameters: []
       security:
         - API-Key: []
+        - OAuth2:
+            - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -1178,6 +1684,8 @@ paths:
               examples: {}
         '401':
           $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Forbidden'
         '404':
           $ref: '#/components/responses/404-Not-Found'
       operationId: get-api-team-view-only-media-projects
@@ -1186,13 +1694,14 @@ paths:
 
         **This endpoint is only for teams - it has no functionality for projects.**
 
-        To use this endpoint, you must be a manager for the project or team and provide your API key.
+        This endpoint requires an authentication credential (most commonly a user's API key) belonging to a manager of the project or team. See [Authentication](#description/authentication).
       parameters: []
       security:
         - API-Key: []
+        - OAuth2:
+            - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -1294,17 +1803,19 @@ paths:
           $ref: '#/components/responses/400-Bad-Request'
         '401':
           $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
       operationId: get-api-media-cart
       x-stoplight:
         id: m3dc4rtq9x2vk
       description: |-
-        Returns the contents of the Media Cart belonging to the MorphoSource user who owns the supplied API key. This provides the same list of media shown on the Media Cart page of the user's MorphoSource dashboard, in a single paged list.
+        Returns the contents of the Media Cart belonging to the MorphoSource user identified by the supplied authentication credential (most commonly the user's API key). This provides the same list of media shown on the Media Cart page of the user's MorphoSource dashboard, in a single paged list.
 
         Each Media Cart item includes basic metadata for the Media and its associated Physical Object, whether the user can currently download the Media (`downloadable`) or must request and be granted permission to download it (`restricted`), the status of any download request for the item (`request_status`), and dates relating to the item's history in the cart. Items are returned most recently added first. Results are paged in the same format as catalog search endpoints such as `/api/media`, with 10 items per page by default and a maximum of 1,000 items per page. Items can optionally be filtered to show only downloadable or only restricted Media using the `access` parameter.
 
         If a Media in the cart has since been deleted or has otherwise become unavailable, the cart item is still returned, with `media_available` set to `false` and Media and Physical Object metadata fields set to `null`. Such items are always reported as restricted.
 
-        To use this endpoint, you must provide an API key associated with an active MorphoSource user account. A 401 Unauthorized response will be returned if no API key is present or if the API key is not associated with a valid user. A 400 Bad Request response will be returned if an invalid value is provided for the `access`, `page`, or `per_page` parameters.
+        This endpoint requires an authentication credential (most commonly a user's API key). See [Authentication](#description/authentication). A 400 Bad Request response will be returned if an invalid value is provided for the `access`, `page`, or `per_page` parameters.
       parameters:
         - schema:
             type: string
@@ -1336,6 +1847,8 @@ paths:
           description: Number of results to display. Must be a positive integer. Values greater than 1000 are treated as 1000.
       security:
         - API-Key: []
+        - OAuth2:
+            - 'api:read'
       tags:
         - Media cart endpoints
 components:
@@ -2636,10 +3149,99 @@ components:
       name: Authorization
       type: apiKey
       in: header
-      description: ''
+      description: |-
+        A MorphoSource user's personal API key, the recommended credential for nearly all users. It is shown in the user's MorphoSource profile under **Advanced User Functions**. See [API keys](#description/api-keys).
+    OAuth2:
+      type: oauth2
+      description: |-
+        An advanced alternative for applications that act on behalf of other MorphoSource users. Requires an application registered with MorphoSource. API keys are simpler for testing requests on this page. See [OAuth access tokens](#description/oauth-access-tokens).
+      flows:
+        authorizationCode:
+          authorizationUrl: 'https://www.morphosource.org/oauth/authorize'
+          tokenUrl: 'https://www.morphosource.org/oauth/token'
+          refreshUrl: 'https://www.morphosource.org/oauth/token'
+          x-usePkce: SHA-256
+          scopes:
+            'api:read': 'Search and view records, including private records the user can access'
+            'api:download': Generate media download URLs and download media
+            'api:reports': View contents and reports for projects and teams the user manages
   responses:
+    401-Invalid-Access-Token:
+      description: 'Does not apply to API keys. A credential is optional for this endpoint, so a request with no credential, or with an API key that is not valid, is treated as anonymous instead of receiving this error. Returned only for an OAuth access token that is invalid, expired, or revoked.'
+      headers:
+        WWW-Authenticate:
+          description: 'Describes the problem with the OAuth access token.'
+          schema:
+            type: string
+          example: 'Bearer realm="MorphoSource", error="invalid_token", error_description="The access token is invalid, expired or revoked."'
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: integer
+                default: 401
+              message:
+                type: string
+                default: Unauthorized
+              description:
+                type: string
+                default: The access token is invalid, expired or revoked.
+              error:
+                type: string
+                description: OAuth error code.
+                enum:
+                  - invalid_token
+          examples:
+            Invalid OAuth access token:
+              value:
+                code: 401
+                message: 'Unauthorized'
+                description: 'The access token is invalid, expired or revoked.'
+                error: 'invalid_token'
+    403-Insufficient-Scope:
+      description: 'Does not apply to API keys, which are not limited by scopes. Returned only for an OAuth access token that does not have the scope this endpoint requires.'
+      headers:
+        WWW-Authenticate:
+          description: 'Names the scope the endpoint requires.'
+          schema:
+            type: string
+          example: 'Bearer realm="MorphoSource", error="insufficient_scope", error_description="This request requires an access token with the ''api:read'' scope.", scope="api:read"'
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: integer
+                default: 403
+              message:
+                type: string
+                default: Forbidden
+              description:
+                type: string
+                description: Names the scope the endpoint requires.
+              error:
+                type: string
+                description: OAuth error code.
+                enum:
+                  - insufficient_scope
+          examples:
+            Insufficient OAuth scope (api:read endpoint):
+              value:
+                code: 403
+                message: 'Forbidden'
+                description: 'This request requires an access token with the ''api:read'' scope.'
+                error: 'insufficient_scope'
     401-Authentication-Required:
-      description: 'Standard response for authentication required. Returned in cases where an API endpoint requires an API Key associated with an existing and active MorphoSource user, but a valid API Key was not supplied with the request.'
+      description: 'This endpoint requires an authentication credential. Returned when the request has no credential or has an API key that is not valid. Also returned for an OAuth access token that is invalid, expired, or revoked.'
+      headers:
+        WWW-Authenticate:
+          description: 'Describes the problem with the OAuth access token. Only included when the request used one.'
+          schema:
+            type: string
+          example: 'Bearer realm="MorphoSource", error="invalid_token", error_description="The access token is invalid, expired or revoked."'
       content:
         application/json:
           schema:
@@ -2654,6 +3256,62 @@ components:
               description:
                 type: string
                 default: You must be logged in to do that!
+              error:
+                type: string
+                description: OAuth error code. Only included when the request used an OAuth access token that was rejected.
+                enum:
+                  - invalid_token
+          examples:
+            Missing or invalid API key:
+              value:
+                code: 401
+                message: 'Authentication Required'
+                description: 'You must be logged in to do that!'
+            Invalid OAuth access token:
+              value:
+                code: 401
+                message: 'Unauthorized'
+                description: 'The access token is invalid, expired or revoked.'
+                error: 'invalid_token'
+    403-Forbidden:
+      description: 'Returned when the credential is valid but the user is not a manager of the project or team. Also returned for an OAuth access token that does not have the scope this endpoint requires.'
+      headers:
+        WWW-Authenticate:
+          description: 'Names the scope the endpoint requires. Only included when the OAuth access token does not have it.'
+          schema:
+            type: string
+          example: 'Bearer realm="MorphoSource", error="insufficient_scope", error_description="This request requires an access token with the ''api:reports'' scope.", scope="api:reports"'
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: integer
+                default: 403
+              message:
+                type: string
+                default: Not Authorized
+              description:
+                type: string
+                default: You are not authorized to access this content.
+              error:
+                type: string
+                description: OAuth error code. Only included when the request used an OAuth access token that was rejected.
+                enum:
+                  - insufficient_scope
+          examples:
+            User does not have permission:
+              value:
+                code: 403
+                message: 'Not Authorized'
+                description: 'You are not authorized to access this content.'
+            Insufficient OAuth scope:
+              value:
+                code: 403
+                message: 'Forbidden'
+                description: 'This request requires an access token with the ''api:reports'' scope.'
+                error: 'insufficient_scope'
     404-Not-Found:
       description: 'Standard response for a resource not found, unavailable, or inaccessible by the current user.'
       content:
