@@ -31,6 +31,7 @@ info:
     | [/api/media/{media-id}](#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D) | Get individual media record |
     | [/api/media/{media-id}/file-metadata](#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D/file-metadata) | Get individual media file metadata |
     | [/api/media/{media-id}/iiif/manifest](#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D/iiif/manifest) | Get individual media IIIF manifest |
+    | [/api/media/{media-id}/iiif/manifest/{version}](#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D/iiif/manifest/%7Bversion%7D) | Get individual media IIIF manifest by version |
     | [/api/media](#tag/media-endpoints/GET/api/media) | Search media records |
     | [/api/download/{media-id}](#tag/media-endpoints/POST/api/download/%7Bmedia-id%7D) | Download media file |
 
@@ -39,7 +40,9 @@ info:
     | Endpoint | Description |
     | --- | --- |
     | [/api/physical-objects/{physical-object-id}](#tag/physical-object-endpoints/GET/api/physical-objects/%7Bphysical-object-id%7D) | Get individual physical object record |
+    | [/api/physical-objects/occurrence/{occurrence-id}](#tag/physical-object-endpoints/GET/api/physical-objects/occurrence/%7Boccurrence-id%7D) | Get physical object record by occurrence ID |
     | [/api/physical-objects](#tag/physical-object-endpoints/GET/api/physical-objects) | Search physical object records |
+    | [/api/physical-objects/{physical-object-id}/media](#tag/physical-object-endpoints/GET/api/physical-objects/%7Bphysical-object-id%7D/media) | Get media of physical object |
 
     ### Organizations
 
@@ -425,7 +428,66 @@ paths:
         - OAuth2:
             - 'api:read'
       description: |
-        Returns URL for the IIIF Presentation API manifest document for Media. Manifest is a JSON document that uses the IIIF Presentation API to provide a contextualized 3D, 2D, or AV preview of the file associated with the Media in a format suitable for use in other IIIF-compatible viewers and tools. 
+        Returns URL for the IIIF Presentation API manifest document for Media, using version 4 of the IIIF Presentation API. Manifest is a JSON document that uses the IIIF Presentation API to provide a contextualized 3D, 2D, or AV preview of the file associated with the Media in a format suitable for use in other IIIF-compatible viewers and tools. 
+
+        To request a manifest in a specific version of the IIIF Presentation API, see [Get individual media IIIF manifest by version](#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D/iiif/manifest/%7Bversion%7D).
+
+        This endpoint requires an authentication credential (most commonly a user's API key), even for published Media. See [Authentication](#description/authentication).
+
+        Manifests of published Media are available to anyone at the returned URL. Retrieving the manifest of a private Media from the returned URL requires sending the same credential in the `Authorization` header of that request.
+
+        Please note that IIIF Presentation manifests for private MorphoSource media will not be accessible if referenced or embedded in other viewers, only manifests of published media should be used for that use case.
+  '/api/media/{media-id}/iiif/manifest/{version}':
+    parameters:
+      - schema:
+          type: string
+          minLength: 9
+          maxLength: 9
+          example: '000200043'
+        name: media-id
+        in: path
+        required: true
+        description: Unique media record ID. Should be a string of 9 numeric characters.
+      - schema:
+          type: string
+          enum:
+            - v3
+            - v4
+          example: v4
+        name: version
+        in: path
+        required: true
+        description: Version of the IIIF Presentation API used by the manifest.
+    get:
+      summary: Get individual media IIIF manifest by version
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: object
+                    properties:
+                      media:
+                        $ref: '#/components/schemas/Media-IIIF-Manifest'
+        '401':
+          $ref: '#/components/responses/401-Authentication-Required'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
+        '404':
+          $ref: '#/components/responses/404-Not-Found'
+      operationId: get-api-media-media-id-iiif-manifest-version
+      tags:
+        - Media endpoints
+      security:
+        - API-Key: []
+        - OAuth2:
+            - 'api:read'
+      description: |
+        Returns URL for the IIIF Presentation API manifest document for Media, using the requested version of the IIIF Presentation API. Version 3 may be needed for IIIF viewers and tools that do not yet support version 4. Manifest is a JSON document that uses the IIIF Presentation API to provide a contextualized 3D, 2D, or AV preview of the file associated with the Media in a format suitable for use in other IIIF-compatible viewers and tools. 
 
         This endpoint requires an authentication credential (most commonly a user's API key), even for published Media. See [Authentication](#description/authentication).
 
@@ -466,6 +528,8 @@ paths:
       description: |-
         Searches for multiple Media records and returns metadata. A free text search query parameter is used to search across many different Media record fields. Results will be returned in paged format, with default results being returned for the first page of up to 1,000 results. Results can be filtered through the use of filter facets, which should always be supplied as query parameters in the form "f.<field_name>". See below for the list of applicable filter facet fields. This route provides equivalent functionality to the MorphoSource Media Search page (https://www.morphosource.org/catalog/media), the use of query parameters is very similar between that page and this endpoint. Experimenting with the features of the Media Search page may be instructive for use of this endpoint.
 
+        Media can also be found by the occurrence ID of the Biological Specimen they represent, using the `object_occurrence_id` parameter. This can be combined with a search query and filter facets. If no Media match, then an empty list will be returned.
+
         An authentication credential (most commonly a user's API key) is optional. Published Media are available to anyone, and a credential allows search results to include private Media that the user has access to view. See [Authentication](#description/authentication).
       parameters:
         - schema:
@@ -489,6 +553,12 @@ paths:
           in: query
           name: per_page
           description: Number of results to display. Maximum value of 1000 results per page.
+        - schema:
+            type: string
+            example: 3dad5112-abe1-4d4e-b5e3-d309f3a82cfe
+          in: query
+          name: object_occurrence_id
+          description: 'Occurrence ID of a Biological Specimen. Only Media representing a Biological Specimen with this occurrence ID will be returned. The value must match the full occurrence ID exactly, including upper and lower case.'
         - schema:
             type: string
             example: CT Image Series
@@ -519,6 +589,12 @@ paths:
           in: query
           name: f.imaging_facility
           description: Imaging Facility
+        - schema:
+            type: string
+            example: 000000D10
+          in: query
+          name: f.device
+          description: Imaging Device. Should be the unique ID of an imaging device record.
         - schema:
             type: string
             example: Open Download
@@ -642,6 +718,58 @@ paths:
         in: path
         required: true
         description: Unique physical object record ID. Should be a string of 9 numeric characters.
+  '/api/physical-objects/occurrence/{occurrence-id}':
+    get:
+      summary: Get physical object record by occurrence ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: object
+                    description: Contains physical object metadata object
+                    properties:
+                      biological_specimen:
+                        $ref: '#/components/schemas/Physical-Object'
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
+        '404':
+          $ref: '#/components/responses/404-Not-Found'
+      operationId: get-api-physical-object-by-occurrence-id
+      description: |-
+        Returns metadata for a single Biological Specimen record, found by its occurrence ID rather than its MorphoSource ID. An [occurrence ID](http://rs.tdwg.org/dwc/terms/occurrenceID) is an identifier assigned to a specimen by the organization that holds it, and is also used by aggregators such as GBIF and iDigBio. Cultural Heritage Object records do not have occurrence IDs.
+
+        The value must match the full occurrence ID exactly, including upper and lower case. If more than one record has the same occurrence ID, only one of them will be returned. If no record matches, then a 404 Not Found response will be returned.
+
+        Occurrence IDs that contain special characters, such as the slashes in a URL, must be [percent-encoded](https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding). For example, the occurrence ID `http://n2t.net/ark:/65665/35f29944c-56b7-4666-b579-7c508031b725` is requested as follows:
+
+        ```
+        curl "https://www.morphosource.org/api/physical-objects/occurrence/http%3A%2F%2Fn2t.net%2Fark%3A%2F65665%2F35f29944c-56b7-4666-b579-7c508031b725"
+        ```
+
+        An authentication credential (most commonly a user's API key) is optional and generally unnecessary, because all Physical Object records are public by default. See [Authentication](#description/authentication).
+      parameters: []
+      security:
+        - {}
+        - API-Key: []
+        - OAuth2:
+            - 'api:read'
+      tags:
+        - Physical object endpoints
+    parameters:
+      - schema:
+          type: string
+          example: 3dad5112-abe1-4d4e-b5e3-d309f3a82cfe
+        name: occurrence-id
+        in: path
+        required: true
+        description: Occurrence ID of the Biological Specimen. Must be percent-encoded if it contains special characters.
   /api/physical-objects:
     get:
       summary: Search physical object records
@@ -767,6 +895,187 @@ paths:
       requestBody:
         content: {}
     parameters: []
+  '/api/physical-objects/{physical-object-id}/media':
+    get:
+      summary: Get media of physical object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: object
+                    description: Contains media metadata object
+                    properties:
+                      media:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Media'
+                      facets:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Catalog-Facet'
+                      pages:
+                        $ref: '#/components/schemas/Catalog-Pages-Information'
+        '401':
+          $ref: '#/components/responses/401-Invalid-Access-Token'
+        '403':
+          $ref: '#/components/responses/403-Insufficient-Scope'
+      operationId: get-api-physical-object-media
+      description: |-
+        Returns metadata for all Media representing a single Physical Object (Biological Specimen or Cultural Heritage Object), in paged format. Results can be narrowed with a search query and with the same filter facets used to [search media records](#tag/media-endpoints/GET/api/media).
+
+        If the Physical Object has no Media, or does not exist, then an empty list will be returned rather than a 404 Not Found response.
+
+        To find Media using a specimen's occurrence ID instead of its MorphoSource ID, use the `object_occurrence_id` parameter when [searching media records](#tag/media-endpoints/GET/api/media).
+
+        An authentication credential (most commonly a user's API key) is optional. Published Media are available to anyone, and a credential allows results to include private Media that the user has access to view. See [Authentication](#description/authentication).
+      parameters:
+        - schema:
+            type: string
+          in: query
+          name: q
+          description: 'Search query. This is optional, and without a query all Media of the Physical Object matching filter facet options will be shown.'
+        - schema:
+            type: integer
+            default: 1
+            format: int32
+          in: query
+          name: page
+          description: Current results page. Displays number of results equal to per_page parameter at current page increment.
+        - schema:
+            type: integer
+            default: 10
+            maximum: 1000
+            minimum: 1
+            format: int32
+          in: query
+          name: per_page
+          description: Number of results to display. Maximum value of 1000 results per page.
+        - schema:
+            type: string
+            example: CT Image Series
+          in: query
+          name: f.media_type
+          description: Media Type
+        - schema:
+            type: string
+            example: MicroNanoXRayComputedTomography
+          in: query
+          name: f.modality
+          description: Modality
+        - schema:
+            type: string
+            example: Biological Specimen
+          in: query
+          name: f.object_type
+          description: Object Type
+        - schema:
+            type: string
+            example: Museum of Biological Specimens Collection of Vertebrates
+          in: query
+          name: f.organization
+          description: Organization
+        - schema:
+            type: string
+            example: University of Education Facility for Scanning Things
+          in: query
+          name: f.imaging_facility
+          description: Imaging Facility
+        - schema:
+            type: string
+            example: 000000D10
+          in: query
+          name: f.device
+          description: Imaging Device. Should be the unique ID of an imaging device record.
+        - schema:
+            type: string
+            example: Open Download
+          in: query
+          name: f.publication_status
+          description: Publication Status
+        - schema:
+            type: string
+            example: 'http://rightsstatements.org/vocab/InC/1.0/'
+          in: query
+          name: f.rights_statement
+          description: Rights Statement
+        - schema:
+            type: string
+            example: 'https://creativecommons.org/licenses/by-nc/4.0/'
+          in: query
+          name: f.license
+          description: CC License
+        - schema:
+            type: string
+            example: Puma concolor
+          in: query
+          name: f.taxonomy_name
+          description: Taxonomy (Name)
+        - schema:
+            type: string
+            example: Felidae
+          in: query
+          name: f.taxonomy_gbif
+          description: Taxonomy (GBIF)
+        - schema:
+            type: string
+          in: query
+          name: f.tag
+          description: Tag
+        - schema:
+            type: string
+          in: query
+          name: f.team
+          description: Team Containing Media
+        - schema:
+            type: string
+          in: query
+          name: f.project
+          description: Project Containing Media
+        - schema:
+            type: string
+          in: query
+          name: f.media_list
+          description: Media List Containing Media
+        - schema:
+            type: string
+          in: query
+          name: f.seq_section_list
+          description: Sequential Section List Containing Media
+        - schema:
+            type: string
+          in: query
+          name: f.owner
+          description: Data Manager
+        - schema:
+            type: string
+          in: query
+          name: f.depositor
+          description: Data Uploader
+        - schema:
+            type: string
+          in: query
+          name: f.sponsor
+          description: Data Sponsor
+      security:
+        - {}
+        - API-Key: []
+        - OAuth2:
+            - 'api:read'
+      tags:
+        - Physical object endpoints
+    parameters:
+      - schema:
+          type: string
+          example: '000729254'
+        name: physical-object-id
+        in: path
+        required: true
+        description: Unique physical object record ID. Should be a string of 9 characters.
   '/api/organizations/{organization-id}':
     get:
       summary: Get individual organization record
@@ -1064,7 +1373,6 @@ paths:
             - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -1110,7 +1418,6 @@ paths:
             - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -1162,7 +1469,6 @@ paths:
             - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -1232,7 +1538,6 @@ paths:
             - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -1278,7 +1583,6 @@ paths:
             - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -1324,7 +1628,6 @@ paths:
             - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string
@@ -1399,7 +1702,6 @@ paths:
             - 'api:reports'
       tags:
         - Project or team endpoints
-        - Records in project or team endpoints
     parameters:
       - schema:
           type: string

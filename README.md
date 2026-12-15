@@ -15,6 +15,7 @@ This is a list of major API endpoints that are described in this documentation, 
 | [/api/media/{media-id}](https://www.morphosource.org/api/docs/#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D) | Get individual media record |
 | [/api/media/{media-id}/file-metadata](https://www.morphosource.org/api/docs/#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D/file-metadata) | Get individual media file metadata |
 | [/api/media/{media-id}/iiif/manifest](https://www.morphosource.org/api/docs/#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D/iiif/manifest) | Get individual media IIIF manifest |
+| [/api/media/{media-id}/iiif/manifest/{version}](https://www.morphosource.org/api/docs/#tag/media-endpoints/GET/api/media/%7Bmedia-id%7D/iiif/manifest/%7Bversion%7D) | Get individual media IIIF manifest by version |
 | [/api/media](https://www.morphosource.org/api/docs/#tag/media-endpoints/GET/api/media) | Search media records |
 | [/api/download/{media-id}](https://www.morphosource.org/api/docs/#tag/media-endpoints/POST/api/download/%7Bmedia-id%7D) | Download media file |
 
@@ -23,7 +24,9 @@ This is a list of major API endpoints that are described in this documentation, 
 | Endpoint | Description |
 | --- | --- |
 | [/api/physical-objects/{physical-object-id}](https://www.morphosource.org/api/docs/#tag/physical-object-endpoints/GET/api/physical-objects/%7Bphysical-object-id%7D) | Get individual physical object record |
+| [/api/physical-objects/occurrence/{occurrence-id}](https://www.morphosource.org/api/docs/#tag/physical-object-endpoints/GET/api/physical-objects/occurrence/%7Boccurrence-id%7D) | Get physical object record by occurrence ID |
 | [/api/physical-objects](https://www.morphosource.org/api/docs/#tag/physical-object-endpoints/GET/api/physical-objects) | Search physical object records |
+| [/api/physical-objects/{physical-object-id}/media](https://www.morphosource.org/api/docs/#tag/physical-object-endpoints/GET/api/physical-objects/%7Bphysical-object-id%7D/media) | Get media of physical object |
 
 ### Organizations
 
